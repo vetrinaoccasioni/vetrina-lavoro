@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vetrina Lavoro — Offerte di lavoro e candidature da tutta Italia</title>
+<meta name="description" content="Vetrina Lavoro: la bacheca delle offerte di lavoro da tutta Italia. Chi cerca lavoro sfoglia gratis e si candida con il proprio CV; le aziende pubblicano le loro ricerche dopo registrazione e verifica email.">
+<link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f4e79">
+  <link rel="stylesheet" href="style.css">
+<script src="firebase-config.js"></script>
+  <link rel="icon" type="image/webp" href="logo.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vetrina Lavoro — Offerte di lavoro e candidature da tutta Italia">
+  <meta property="og:description" content="Sfoglia le offerte di lavoro per categoria e città e candidati con il tuo CV. Sei un'azienda? Pubblica la tua ricerca di personale.">
+  <meta property="og:url" content="https://vetrinaoccasioni.github.io/vetrina-lavoro/">
+  <meta property="og:image" content="https://vetrinaoccasioni.github.io/vetrina-lavoro/logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+<style>
+.barra-ricerca{max-width:640px;margin:1.2rem auto;background:#fbfcfd;border:1px solid var(--grigio-chiaro);border-left:5px solid var(--accento);border-radius:8px;padding:1rem}
+.barra-ricerca label{display:block;font-weight:600;margin-bottom:.8rem;text-align:left}
+.barra-ricerca input{display:block;width:100%;margin-top:.3rem;padding:.55rem;border:1px solid var(--grigio);border-radius:6px;font:inherit;font-weight:400;background:#fff}
+.barra-ricerca .pulsante{border:none;cursor:pointer;font:inherit;width:100%}
+.scheda-offerta{text-align:left}
+.scheda-offerta .azienda{font-weight:700;color:var(--accento);margin:0 0 .2rem;font-size:.98rem}
+.scheda-offerta h3{margin:.1rem 0 .3rem;text-align:left}
+.scheda-offerta .zona{color:var(--grigio);margin:.1rem 0}
+.scheda-offerta .descrizione{color:var(--grigio);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.etichetta-contratto{display:inline-block;background:var(--grigio-chiaro);color:var(--blu);border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.webp" alt="Logo Vetrina Lavoro" style="display:block;margin:10px auto;max-width:200px;height:auto">
+  <p class="nome-sito">Vetrina Lavoro</p>
+  <p class="sottotitolo">Offerte di lavoro e candidature da tutta Italia</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pubblica.html">Pubblica un'offerta</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
+    </ul>
+  </nav>
+</header>
+<style>@media (display-mode: standalone){.installa-app{display:none!important}}</style>
+<!-- INSTALLA-APP -->
+<section class="installa-app" style="background:linear-gradient(135deg,#0a2547 0%,#1f4e79 55%,#0a2547 100%);color:#fff;text-align:center;padding:30px 16px;border-top:4px solid #f5a623;border-bottom:4px solid #f5a623">
+  <div style="display:inline-block;background:#f5a623;color:#0d2342;font-weight:800;letter-spacing:2px;border-radius:999px;padding:4px 16px;font-size:.85rem;margin-bottom:10px">APP UFFICIALE</div>
+  <h2 style="margin:0 0 8px;font-size:1.6rem;color:#ffc94d;text-shadow:0 2px 8px rgba(0,0,0,.45)">📱 Prova gratuitamente la nostra app</h2>
+  <p style="margin:0 auto 16px;max-width:560px">Installala sul tuo telefono: veloce, senza store, sempre a portata di tocco. <strong>La prossima potrebbe essere la tua</strong>: realizziamo app su misura per la tua attività.</p>
+  <button id="btn-installa-app" type="button" style="background:#f5a623;color:#14243e;border:0;border-radius:999px;padding:14px 30px;font-size:1.08rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)">Installa l'app gratis</button>
+  <p id="installa-app-hint" style="display:none;margin:14px auto 0;max-width:520px;font-size:.95rem">Per installarla: tocca il menu del browser (⋮ in alto a destra) e scegli «Installa app» oppure «Aggiungi a schermata Home».</p>
+</section>
+<script src="installa-app.js"></script>
+
+<main>
+  <h1>Trova lavoro e personale in tutta Italia</h1>
+  <p>Benvenuto su <strong>Vetrina Lavoro</strong>, la bacheca delle offerte di lavoro della nostra rete. Se <strong>cerchi lavoro</strong>, sfogli le offerte gratis, per categoria e per città, e ti candidi con il tuo curriculum. Se sei <strong>un'azienda</strong> e cerchi personale, ti registri, verifichi la tua email e pubblichi la tua offerta dal modulo dedicato: ogni offerta viene <strong>controllata e approvata da noi</strong> prima di andare online, così la bacheca resta pulita e affidabile per tutti.</p>
+
+  <form id="form-ricerca-home" class="barra-ricerca">
+    <label>Cosa cerchi?
+      <input type="text" id="cerca-cosa" maxlength="60" placeholder="Es. cameriere, autista, commessa">
+    </label>
+    <label>Città
+      <input type="text" id="cerca-citta-home" maxlength="50" placeholder="Es. Palermo, Roma, Milano">
+    </label>
+    <button type="submit" class="pulsante">Cerca</button>
+  </form>
+
+  <h2>Categorie di lavoro</h2>
+  <p style="text-align:center">Tocca una categoria e scegli la città: ti mostriamo le offerte di quella zona, oppure di tutta Italia.</p>
+  <div class="griglia-categorie">
+    <a class="riquadro" href="categoria.html?categoria=Ristorazione%20e%20turismo">
+      <h3>Ristorazione e turismo</h3>
+      <p>Cucina, sala, bar, hotel e accoglienza.</p>
+      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi le offerte &rsaquo;</p>
+    </a>
+    <a class="riquadro" href="categoria.html?categoria=Logistica%20e%20trasporti">
+      <h3>Logistica e trasporti</h3>
+      <p>Magazzini, consegne, autisti e corrieri.</p>
+      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi le offerte &rsaquo;</p>
+    </a>
+    <a class="riquadro" href="categoria.html?categoria=Vendite%20e%20negozi">
+      <h3>Vendite e negozi</h3>
+      <p>Commessi, cassieri, rappresentanti e responsabili di negozio.</p>
+      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi le offerte &rsaquo;</p>
+    </a>
+    <a class="riquadro" href="categoria.html?categoria=Uffici%20e%20amministrazione">
+      <h3>Uffici e amministrazione</h3>
+      <p>Segreteria, contabilità, back office e call center.</p>
+      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi le offerte &rsaquo;</p>
+    </a>
+    <a class="riquadro" href="categoria.html?categoria=Artigianato%20ed%20edilizia">
+      <h3>Artigianato ed edilizia</h3>
+      <p>Operai, artigiani, elettricisti, idraulici e muratori.</p>
+      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi le offerte &rsaquo;</p>
+    </a>
+    <a class="riquadro" href="categoria.html?categoria=Vigilanza%20e%20servizi%20fiduciari">
+      <h3>Vigilanza e servizi fiduciari</h3>
+      <p>Portierato, vigilanza non armata e servizi fiduciari.</p>
+      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi le offerte &rsaquo;</p>
+    </a>
+    <a class="riquadro" href="categoria.html?categoria=Sanit%C3%A0%20e%20assistenza">
+      <h3>Sanità e assistenza</h3>
+      <p>Assistenza alla persona, badanti, operatori socio-sanitari e sanità.</p>
+      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi le offerte &rsaquo;</p>
+    </a>
+    <a class="riquadro" href="categoria.html?categoria=Informatica%20e%20digitale">
+      <h3>Informatica e digitale</h3>
+      <p>Siti web, social media, programmazione e grafica.</p>
+      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi le offerte &rsaquo;</p>
+    </a>
+    <a class="riquadro" href="categoria.html?categoria=Servizi%20alla%20persona">
+      <h3>Servizi alla persona</h3>
+      <p>Pulizie, baby sitter, collaboratori domestici e cura della casa.</p>
+      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi le offerte &rsaquo;</p>
+    </a>
+    <a class="riquadro" href="categoria.html?categoria=Altro">
+      <h3>Altro</h3>
+      <p>Tutte le altre ricerche di personale.</p>
+      <p style="margin-top:.5rem;color:var(--accento);font-weight:700">Vedi le offerte &rsaquo;</p>
+    </a>
+  </div>
+
+  <h2 id="titolo-ultime-offerte">Ultime offerte</h2>
+  <div id="ultime-offerte"></div>
+
+  <h2>Come funziona</h2>
+  <h3>Per chi cerca lavoro</h3>
+  <div class="passaggi">
+    <div class="passaggio">
+      <span class="numero">1</span>
+      <p><strong>Sfoglia le offerte</strong> per categoria e per città, oppure usa la ricerca qui sopra: è gratis e non serve registrarsi per guardare.</p>
+    </div>
+    <div class="passaggio">
+      <span class="numero">2</span>
+      <p><strong>Registrati e verifica la tua email</strong>: l'account è unico per tutti i nostri siti e si crea in un minuto dalla pagina <a href="account.html">Accedi</a>.</p>
+    </div>
+    <div class="passaggio">
+      <span class="numero">3</span>
+      <p><strong>Carica il tuo CV e candidati</strong> con un clic: l'azienda riceve la tua candidatura con il curriculum e può ricontattarti via email.</p>
+    </div>
+  </div>
+  <h3>Per le aziende</h3>
+  <div class="passaggi">
+    <div class="passaggio">
+      <span class="numero">1</span>
+      <p><strong>Registrati e verifica l'email</strong> aziendale: serve a garantire che le offerte siano vere.</p>
+    </div>
+    <div class="passaggio">
+      <span class="numero">2</span>
+      <p><strong>Pubblica la tua offerta</strong> con il modulo in <a href="pubblica.html">Pubblica un'offerta</a>: ruolo, città, tipo di contratto, descrizione e requisiti.</p>
+    </div>
+    <div class="passaggio">
+      <span class="numero">3</span>
+      <p><strong>Ricevi le candidature</strong> nella tua area personale: l'offerta va online dopo la nostra verifica e i CV dei candidati li consulti da <a href="account.html">Il mio account</a>.</p>
+    </div>
+  </div>
+
+  <h2>Il tuo curriculum</h2>
+  <div class="riquadro" style="text-align:center">
+    <p style="color:var(--testo);font-size:1rem">Nella tua <strong>area personale</strong> puoi caricare il tuo CV in formato PDF: resta salvato nel tuo account e lo invii alle aziende con un clic quando ti candidi. Non hai ancora un curriculum? Puoi costruirlo gratis, passo passo, con la nostra app.</p>
+    <p><a class="pulsante" href="https://cv.gianlucabisesisocialmediamanager.space/" target="_blank" rel="noopener">Costruisci il tuo CV gratis</a> <a class="pulsante pulsante-google" href="account.html">Vai al mio CV</a></p>
+  </div>
+</main>
+
+<!-- BANNER OPPORTUNITA (approvati da Gianluca il 24/12/2026) -->
+<div style="max-width:900px;margin:26px auto;padding:0 16px">
+  <a href="https://web.satispay.com/promocode/289ca38e-bb15-440d-ae0c-bcb210de883a" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#ff3d2e,#e01e14);border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbSatispayPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#e01e14">S</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Satispay?</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#ffe9e7;margin-top:2px">Scarica l'app dal nostro link e ottieni <strong>5&euro; di benvenuto</strong></span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#e01e14;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
+  </a>
+</div>
+<style>@keyframes gbSatispayPulse{0%,100%{box-shadow:0 10px 26px rgba(224,30,20,.45)}50%{box-shadow:0 0 0 6px rgba(255,61,46,.35),0 0 38px 12px rgba(255,61,46,.55)}}</style>
+
+<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
+  <a href="https://revolut.com/referral/?referral-code=bisesig!DEC1-26-AR&geo-redirect" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#15181d,#000000);border:2px solid #2c313a;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevolutPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#000000">R</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Revolut?</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#c9d1d9;margin-top:2px">Unisciti a oltre <strong>80 milioni di utenti</strong>: scarica l'app dal nostro link</span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
+  </a>
+</div>
+<style>@keyframes gbRevolutPulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.28),0 0 38px 12px rgba(255,255,255,.35)}}</style>
+
+<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
+  <a href="https://business.revolut.com/signup?promo=C2B-DEC2-26-AR-H1&ext=bisesig&context=C2B_REFERRAL" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#0a1e3f,#04122b);border:2px solid #1d3f74;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevBizPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#0a1e3f">R</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Hai un'azienda? Prova Revolut Business</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#bcd2f5;margin-top:2px">Il conto business semplice e veloce per pagamenti e spese: <strong>aprilo dal nostro link</strong></span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Apri il conto</span>
+  </a>
+</div>
+<style>@keyframes gbRevBizPulse{0%,100%{box-shadow:0 10px 26px rgba(4,18,43,.5)}50%{box-shadow:0 0 0 6px rgba(77,163,255,.30),0 0 38px 12px rgba(77,163,255,.40)}}</style>
+
+<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
+  <a href="https://www.vetrina2027.it/vetrina-duo.html" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(120deg,#6e5514,#c9a227 55%,#a8841c);border:2px solid #8a6d1f;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbDuoPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#3a2c07;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:1.5rem;color:#f5d76e">VD</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Nuova iniziativa: VETRINA DUO</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#fff8e1;margin-top:2px">La card sconti del territorio: fino al <strong>&#8722;50%</strong> e <strong>2&#215;1</strong> per chi va in due. Card <strong>4,99&#8364;/anno</strong>, accredito <strong>gratuito</strong> per le attivit&#224;. Attiva da <strong>febbraio 2027</strong>: entra nel giro!</span>
+    </span>
+    <span style="display:inline-block;background:#3a2c07;color:#f5d76e;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scopri di pi&#249;</span>
+  </a>
+</div>
+<style>@keyframes gbDuoPulse{0%,100%{box-shadow:0 10px 26px rgba(160,125,20,.45)}50%{box-shadow:0 0 0 6px rgba(201,162,39,.35),0 0 38px 12px rgba(201,162,39,.55)}}</style>
+
+<footer>
+  <p>Vetrina Lavoro — bacheca di offerte di lavoro gestita da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager»</p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+<script type="module" src="auth.js"></script>
+<script type="module" src="offerte.js"></script>
+<script>
+document.getElementById("form-ricerca-home").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var p = new URLSearchParams();
+  var q = document.getElementById("cerca-cosa").value.trim();
+  var c = document.getElementById("cerca-citta-home").value.trim();
+  if (q) p.set("q", q);
+  if (c) p.set("citta", c);
+  var s = p.toString();
+  location.href = "categoria.html" + (s ? "?" + s : "");
+});
+</script>
+
+<!-- RETE VETRINA -->
+<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<strong>La nostra rete</strong><br>
+<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
+<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
+<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
+<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
+<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

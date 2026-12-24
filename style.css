@@ -1,0 +1,240 @@
+/* Vetrina Occasioni Termini Imerese — stile condiviso */
+:root {
+  --blu: #263238;
+  --blu-chiaro: #455a64;
+  --grigio: #5a6570;
+  --grigio-chiaro: #eef1f4;
+  --accento: #1e7d46;
+  --testo: #22282e;
+  --sfondo: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  color: var(--testo);
+  background: var(--sfondo);
+  line-height: 1.6;
+}
+
+header {
+  background: var(--blu);
+  color: #fff;
+  padding: 1rem;
+}
+
+header .nome-sito {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+header .sottotitolo {
+  margin: 0.2rem 0 0.8rem;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover { text-decoration: underline; }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.2rem 1rem 2rem;
+}
+
+h1 { color: var(--blu); font-size: 1.8rem; margin-top: 0.4rem; }
+h2 { color: var(--blu); font-size: 1.3rem; margin-top: 2rem; }
+
+a { color: var(--blu-chiaro); }
+
+.griglia-categorie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.riquadro {
+  display: block;
+  border: 1px solid var(--grigio-chiaro);
+  border-left: 5px solid var(--accento);
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fbfcfd;
+  text-decoration: none;
+  color: var(--testo);
+}
+
+.riquadro:hover { background: var(--grigio-chiaro); }
+
+.riquadro h3 { margin: 0 0 0.4rem; color: var(--blu); font-size: 1.1rem; }
+.riquadro p { margin: 0; color: var(--grigio); font-size: 0.95rem; }
+
+.passaggi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.passaggio {
+  background: var(--grigio-chiaro);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.passaggio .numero {
+  display: inline-block;
+  background: var(--accento);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  line-height: 2rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.passaggio p { margin: 0; }
+
+.pulsante {
+  display: inline-block;
+  background: var(--accento);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.7rem 1.3rem;
+  border-radius: 6px;
+  margin: 0.5rem 0;
+}
+
+.pulsante:hover { opacity: 0.9; }
+
+.segnaposto {
+  border: 2px dashed var(--grigio);
+  border-radius: 8px;
+  padding: 1.2rem;
+  text-align: center;
+  color: var(--grigio);
+  background: #fbfcfd;
+}
+
+.categoria { margin-bottom: 1.6rem; }
+.categoria h2 { margin-bottom: 0.3rem; }
+.categoria p { margin-top: 0; }
+
+ul.elenco { padding-left: 1.2rem; }
+
+/* Moduli account e pubblicazione annunci */
+.auth-griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.auth-box {
+  border: 1px solid var(--grigio-chiaro);
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fbfcfd;
+}
+
+.auth-box label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.auth-box input,
+.auth-box select,
+.auth-box textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.55rem;
+  border: 1px solid var(--grigio);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+  background: #fff;
+}
+
+.auth-box .pulsante { border: none; cursor: pointer; font: inherit; margin-right: 0.4rem; }
+
+.pulsante-google { background: var(--blu-chiaro); }
+
+.auth-msg {
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0;
+}
+
+.auth-msg.ok { background: #e6f4ea; color: #1e6b34; border: 1px solid #1e6b34; }
+.auth-msg.errore { background: #fdecea; color: #a1271b; border: 1px solid #a1271b; }
+
+.nota { font-size: 0.9rem; color: var(--grigio); }
+
+footer {
+  background: var(--blu);
+  color: #fff;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+footer a { color: #ffd9ae; }
+
+@media (max-width: 600px) {
+  header .nome-sito { font-size: 1.25rem; }
+  h1 { font-size: 1.5rem; }
+  nav ul { gap: 0.3rem 0.9rem; }
+}
+
+.pulsante-whatsapp { background: #25d366; }
+
+/* Foto degli annunci */
+.foto-annuncio { width: 100%; border-radius: 10px; margin-bottom: 10px; display: block; }
+.foto-mini { display: flex; gap: 6px; margin-bottom: 10px; }
+.foto-mini img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+.anteprime-foto { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 10px; }
+.anteprima-foto { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid #d5dce2; }
+
+/* Banner centrale lampeggiante dopo l'invio dell'annuncio */
+.banner-invio { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 999; background: #e6f4ea; color: #137333; border: 2px solid #34a853; border-radius: 14px; padding: 18px 22px; max-width: min(92vw, 480px); text-align: center; font-weight: 700; font-size: 1.05rem; box-shadow: 0 12px 40px rgba(0,0,0,.25); animation: lampeggia 0.8s ease-in-out infinite alternate; }
+@keyframes lampeggia { from { opacity: 1; } to { opacity: 0.5; } }
+
+/* CENTRATURA GENERALE — regola di Gianluca del 24/12/2026: tutto centrato su tutti i siti, visione ottimale anche su smartphone */
+h1,h2,h3,h4{text-align:center}
+.header-inner{flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.brand{justify-content:center;text-align:center;align-items:center}
+.brand-link{text-align:center}
+.main-nav{justify-content:center;text-align:center}
+section p,.section-lead,.lead{text-align:center}
+.promo-banner{text-align:center}
+.site-footer,.footer-inner{text-align:center}
+ul,ol{list-style-position:inside}
+
+/* Vetrina Auto: testata con header semplice (nome-sito/sottotitolo/nav) */
+header{text-align:center}
+header .nome-sito,header .sottotitolo{text-align:center;margin-left:auto;margin-right:auto}
+header nav ul{justify-content:center}

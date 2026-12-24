@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/webp" href="logo.webp">
+  <title>Pubblica un'offerta — Vetrina Lavoro</title>
+  <meta name="description" content="Sei un'azienda e cerchi personale? Registrati su Vetrina Lavoro, verifica la tua email e pubblica gratis la tua offerta di lavoro: va online dopo la nostra verifica.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1f4e79">
+  <link rel="stylesheet" href="style.css">
+  <script src="firebase-config.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pubblica un'offerta — Vetrina Lavoro">
+  <meta property="og:description" content="Pubblica gratis la tua ricerca di personale su Vetrina Lavoro: l'offerta va online dopo la verifica del gestore.">
+  <meta property="og:url" content="https://vetrinaoccasioni.github.io/vetrina-lavoro/pubblica.html">
+  <meta property="og:image" content="https://vetrinaoccasioni.github.io/vetrina-lavoro/logo.webp">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+  <p class="nome-sito">Vetrina Lavoro</p>
+  <p class="sottotitolo">Offerte di lavoro e candidature da tutta Italia</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pubblica.html">Pubblica un'offerta</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <h1>Pubblica la tua offerta di lavoro, gratis</h1>
+  <p>Se la tua azienda cerca personale, questo è il posto giusto. Ti <strong>registri</strong>, <strong>verifichi la tua email</strong> e compili il modulo qui sotto: l'offerta entra in attesa e va online <strong>dopo la verifica del gestore</strong>, per garantire che in bacheca ci siano solo ricerche vere. La pubblicazione è <strong>gratuita</strong>.</p>
+  <p>Le candidature arrivano nella tua <a href="account.html">area personale</a>: da lì consulti i CV dei candidati e li ricontatti via email.</p>
+
+  <h2>Il modulo di pubblicazione</h2>
+  <p id="avviso-login">Per usare il modulo devi prima <a href="account.html">accedere o registrarti</a>: è gratis e richiede un minuto. Ricorda: per pubblicare serve un account con <strong>email verificata</strong>.</p>
+  <form id="form-offerta" class="auth-box" style="display:none">
+    <label>Nome dell'azienda
+      <input type="text" id="an-azienda" required maxlength="80" placeholder="Es. Ristorante Da Mario S.r.l.">
+    </label>
+    <label>Ruolo cercato
+      <input type="text" id="an-titolo" required maxlength="80" placeholder="Es. Cameriere di sala">
+    </label>
+    <label>Categoria
+      <select id="an-categoria" required>
+        <option value="Ristorazione e turismo">Ristorazione e turismo</option>
+        <option value="Logistica e trasporti">Logistica e trasporti</option>
+        <option value="Vendite e negozi">Vendite e negozi</option>
+        <option value="Uffici e amministrazione">Uffici e amministrazione</option>
+        <option value="Artigianato ed edilizia">Artigianato ed edilizia</option>
+        <option value="Vigilanza e servizi fiduciari">Vigilanza e servizi fiduciari</option>
+        <option value="Sanità e assistenza">Sanità e assistenza</option>
+        <option value="Informatica e digitale">Informatica e digitale</option>
+        <option value="Servizi alla persona">Servizi alla persona</option>
+        <option value="Altro">Altro</option>
+      </select>
+    </label>
+    <label>Città sede di lavoro
+      <input type="text" id="an-zona" required maxlength="50" placeholder="Es. Palermo">
+    </label>
+    <label>Tipo di contratto
+      <select id="an-contratto" required>
+        <option value="Tempo indeterminato">Tempo indeterminato</option>
+        <option value="Tempo determinato">Tempo determinato</option>
+        <option value="Part-time">Part-time</option>
+        <option value="Stage o tirocinio">Stage o tirocinio</option>
+        <option value="Lavoro extra e weekend">Lavoro extra e weekend</option>
+        <option value="Collaborazione">Collaborazione</option>
+        <option value="Altro">Altro</option>
+      </select>
+    </label>
+    <label>Descrizione dell'offerta
+      <textarea id="an-descrizione" required rows="5" maxlength="1200" placeholder="Di cosa si occupa l'azienda, cosa farà la persona, orari e sede di lavoro, cosa offrite"></textarea>
+    </label>
+    <label>Requisiti (facoltativo)
+      <textarea id="an-requisiti" rows="3" maxlength="600" placeholder="Esperienza richiesta, titoli di studio, patenti, lingue, disponibilità"></textarea>
+    </label>
+    <div style="display:flex;gap:10px;align-items:flex-start;background:#fff8ec;border:1px solid #f0dcb4;border-radius:10px;padding:12px 14px;margin:4px 0 18px">
+      <input type="checkbox" id="pub-cons" style="margin-top:4px;transform:scale(1.2)">
+      <label for="pub-cons" style="font-weight:400;font-size:.92rem;color:#444;margin:0;line-height:1.5">Autorizzo l'uso della mia email per comunicazioni su questa offerta e per ricontatti e offerte di Vetrina Lavoro e dell'attività Siti Web &amp; Social Media Manager. *</label>
+    </div>
+    <button type="submit" class="pulsante">Invia l'offerta</button>
+    <p class="nota">L'offerta entra in attesa e viene pubblicata dopo la verifica del gestore. Puoi seguire lo stato delle tue offerte e le candidature ricevute in <a href="account.html">Il mio account</a>.</p>
+  </form>
+  <p id="offerta-msg" class="auth-msg" style="display:none"></p>
+
+  <h2>Come scrivere un'offerta efficace</h2>
+  <ul class="elenco">
+    <li><strong>Ruolo chiaro</strong>: scrivi la figura che cerchi in modo semplice (es. «Cameriere di sala», non sigle interne).</li>
+    <li><strong>Sede e orari</strong>: città della sede di lavoro, giorni e fasce orarie, eventuali turni o weekend.</li>
+    <li><strong>Contratto proposto</strong>: tipo di contratto e, se puoi, un'indicazione sulla retribuzione: le offerte complete ricevono più candidature.</li>
+    <li><strong>Requisiti veri</strong>: solo ciò che serve davvero per quel ruolo (esperienza, titoli, patenti, lingue).</li>
+    <li><strong>Niente dati personali nell'offerta</strong>: non inserire numeri di telefono o email nel testo. Le candidature ti arrivano nella tua area personale e i contatti avvengono via email attraverso il tuo account.</li>
+  </ul>
+
+  <h2>Regole base</h2>
+  <ul class="elenco">
+    <li>Solo <strong>offerte vere</strong> di aziende reali, per ruoli realmente aperti.</li>
+    <li><strong>Niente annunci ingannevoli</strong>: niente promesse di guadagni facili, niente richieste di denaro ai candidati, niente attività non regolari.</li>
+    <li>Ogni offerta viene <strong>verificata a mano</strong> prima della pubblicazione: ci riserviamo di non pubblicare offerte incomplete, ingannevoli o non adatte alla bacheca.</li>
+    <li>Quando la posizione viene coperta, avvisaci con il bottone email in fondo alla pagina e togliamo l'offerta dalla bacheca.</li>
+  </ul>
+</main>
+<footer>
+  <p>Vetrina Lavoro — bacheca di offerte di lavoro gestita da Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager»</p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+<script type="module" src="auth.js"></script>
+<script type="module" src="offerte.js"></script>
+
+<!-- RETE VETRINA -->
+<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<strong>La nostra rete</strong><br>
+<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
+<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
+<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
+<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
+<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

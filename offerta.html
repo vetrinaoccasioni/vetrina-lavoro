@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dettaglio offerta — Vetrina Lavoro</title>
+<meta name="description" content="Dettaglio di un'offerta di lavoro su Vetrina Lavoro: descrizione, requisiti e candidatura con il tuo CV.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="stylesheet" href="style.css">
+<script src="firebase-config.js"></script>
+<link rel="icon" type="image/webp" href="logo.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dettaglio offerta — Vetrina Lavoro">
+<meta property="og:description" content="Leggi i dettagli dell'offerta e candidati con il tuo CV su Vetrina Lavoro.">
+<meta property="og:url" content="https://vetrinaoccasioni.github.io/vetrina-lavoro/offerta.html">
+<meta property="og:image" content="https://vetrinaoccasioni.github.io/vetrina-lavoro/logo.webp">
+<style>
+.percorso{color:var(--grigio);font-size:.95rem;margin:.5rem 0 0}
+.percorso a{color:var(--blu);text-decoration:none}
+.percorso a:hover{text-decoration:underline}
+.azienda-dettaglio{font-weight:700;color:var(--accento);font-size:1.15rem;text-align:center;margin:.4rem 0 .1rem}
+.zona-dettaglio{color:var(--grigio);text-align:center;margin:.1rem 0}
+#dettaglio-offerta p{text-align:center}
+#dettaglio-offerta h2{text-align:center}
+.etichetta-contratto{display:inline-block;background:var(--grigio-chiaro);color:var(--blu);border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.webp" alt="Logo Vetrina Lavoro" style="display:block;margin:10px auto;max-width:200px;height:auto">
+  <p class="nome-sito">Vetrina Lavoro</p>
+  <p class="sottotitolo">Offerte di lavoro e candidature da tutta Italia</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pubblica.html">Pubblica un'offerta</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <p class="percorso"><a href="index.html">Home</a> &rsaquo; <a href="categoria.html">Offerte</a> &rsaquo; Dettaglio</p>
+  <h1 id="titolo-offerta">Offerta di lavoro</h1>
+
+  <div id="dettaglio-offerta">
+    <p style="text-align:center;color:#666">Caricamento dell'offerta&hellip;</p>
+  </div>
+
+  <section id="sezione-candidatura">
+    <h2>Candidati a questa offerta</h2>
+
+    <div id="cand-non-loggato" class="auth-box" style="display:none">
+      <p>Per candidarti devi <strong>accedere con il tuo account</strong> (con email verificata) e aver caricato il tuo CV nella tua area personale.</p>
+      <p style="text-align:center"><a class="pulsante" href="account.html">Accedi o registrati</a></p>
+    </div>
+
+    <div id="cand-non-verificato" class="auth-box" style="display:none">
+      <p><strong>Email da verificare.</strong> Per candidarti devi prima verificare il tuo indirizzo email: apri l'email di verifica che ti abbiamo inviato e clicca il link, poi ricarica questa pagina.</p>
+      <p style="text-align:center"><button type="button" id="btn-reinvia-verifica3" class="pulsante">Reinvia email di verifica</button></p>
+    </div>
+
+    <div id="cand-no-cv" class="auth-box" style="display:none">
+      <p><strong>Non hai ancora caricato il tuo CV.</strong> Per candidarti carica prima il tuo curriculum in PDF nella tua area personale: lo potrai inviare alle aziende con un clic. Se non hai ancora un CV, puoi costruirlo gratis con la nostra app.</p>
+      <p style="text-align:center"><a class="pulsante" href="account.html">Vai al mio CV</a> <a class="pulsante pulsante-google" href="https://cv.gianlucabisesisocialmediamanager.space/" target="_blank" rel="noopener">Costruisci il CV gratis</a></p>
+    </div>
+
+    <form id="form-candidatura" class="auth-box" style="display:none">
+      <label>Messaggio per l'azienda (facoltativo)
+        <textarea id="cand-messaggio" rows="4" maxlength="800" placeholder="Presentati in poche righe: esperienza, disponibilità, perché sei la persona giusta"></textarea>
+      </label>
+      <button type="submit" class="pulsante">Invia candidatura con il mio CV</button>
+      <p class="nota">Inviando la candidatura, l'azienda potrà vedere il CV che hai caricato nella tua area personale e ricontattarti via email.</p>
+    </form>
+    <p id="candidatura-msg" class="auth-msg" style="display:none"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Vetrina Lavoro — bacheca di offerte di lavoro gestita da Gianluca Bisesi, attivit&agrave; &laquo;Siti Web &amp; Social Media Manager&raquo;</p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+<script type="module" src="auth.js"></script>
+<script type="module" src="offerte.js"></script>
+
+<!-- RETE VETRINA -->
+<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<strong>La nostra rete</strong><br>
+<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
+<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
+<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
+<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
+<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99&euro;</a> &middot;
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offerte per categoria — Vetrina Lavoro</title>
+<meta name="description" content="Vetrina Lavoro: scegli una categoria di lavoro e la città che ti interessa e consulta le offerte di lavoro da tutta Italia.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="stylesheet" href="style.css">
+<script src="firebase-config.js"></script>
+<link rel="icon" type="image/webp" href="logo.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Offerte per categoria — Vetrina Lavoro">
+<meta property="og:description" content="Scegli la categoria e la città e consulta le offerte di lavoro su Vetrina Lavoro.">
+<meta property="og:url" content="https://vetrinaoccasioni.github.io/vetrina-lavoro/categoria.html">
+<meta property="og:image" content="https://vetrinaoccasioni.github.io/vetrina-lavoro/logo.webp">
+<style>
+.percorso{color:var(--grigio);font-size:.95rem;margin:.5rem 0 0}
+.percorso a{color:var(--blu);text-decoration:none}
+.percorso a:hover{text-decoration:underline}
+.cerca-citta{width:100%;max-width:520px;display:block;margin:1rem auto;padding:.75rem 1rem;border:1px solid var(--grigio-chiaro);border-radius:999px;font-size:1rem;text-align:center}
+.carta-citta{cursor:pointer;text-align:center}
+.carta-citta h3{margin-bottom:.2rem}
+.carta-citta .conteggio{display:inline-block;background:var(--blu);color:#fff;border-radius:999px;padding:.1rem .7rem;font-size:.9rem;font-weight:700;margin-top:.4rem}
+.carta-citta.tutta-italia{border-left-color:#c9a227;background:#fffdf4}
+.scheda-offerta{text-align:left}
+.scheda-offerta .azienda{font-weight:700;color:var(--accento);margin:0 0 .2rem;font-size:.98rem}
+.scheda-offerta h3{margin:.1rem 0 .3rem;text-align:left}
+.scheda-offerta .zona{color:var(--grigio);margin:.1rem 0}
+.scheda-offerta .descrizione{color:var(--grigio);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.etichetta-contratto{display:inline-block;background:var(--grigio-chiaro);color:var(--blu);border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:700}
+.barra-ordina{text-align:center;margin:1rem 0}
+.barra-ordina select{padding:.5rem .8rem;border:1px solid var(--grigio-chiaro);border-radius:6px;font-size:1rem}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.webp" alt="Logo Vetrina Lavoro" style="display:block;margin:10px auto;max-width:200px;height:auto">
+  <p class="nome-sito">Vetrina Lavoro</p>
+  <p class="sottotitolo">Offerte di lavoro e candidature da tutta Italia</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pubblica.html">Pubblica un'offerta</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <p class="percorso"><a href="index.html">Home</a> &rsaquo; <span id="crumb-categoria">Categoria</span><span id="crumb-citta"></span></p>
+  <h1 id="titolo-pagina">Offerte</h1>
+  <p id="risultati-per" style="text-align:center;display:none"></p>
+
+  <p id="caricamento" style="text-align:center;color:#666">Caricamento delle offerte&hellip;</p>
+
+  <section id="blocco-citta" style="display:none">
+    <h2>In quale citt&agrave; vuoi cercare?</h2>
+    <p style="text-align:center">Tocca una citt&agrave; per vedere solo le offerte di quella zona, oppure guarda le offerte di tutta Italia.</p>
+    <input id="cerca-citta" class="cerca-citta" type="search" placeholder="Scrivi il nome della citt&agrave;&hellip;" autocomplete="off">
+    <div id="griglia-citta" class="griglia-categorie"></div>
+    <p id="citta-vuote" class="nota" style="display:none;text-align:center">Nessuna citt&agrave; con offerte trovata con questo nome.</p>
+  </section>
+
+  <section id="blocco-annunci" style="display:none">
+    <p style="text-align:center"><a href="#" id="cambia-citta">&larr; Cambia citt&agrave;</a></p>
+    <div class="barra-ordina">
+      <label for="ordina">Ordina per:</label>
+      <select id="ordina">
+        <option value="recenti">Pi&ugrave; recenti</option>
+        <option value="azienda">Azienda (A-Z)</option>
+      </select>
+    </div>
+    <div id="griglia-annunci" class="griglia-categorie"></div>
+    <div id="annunci-vuoti" class="segnaposto" style="display:none">
+      <p><strong>Nessuna offerta in questa citt&agrave; per ora.</strong></p>
+      <p>Prova a guardare le offerte di <a href="#" id="link-tutta-italia">tutta Italia</a>. Sei un'azienda della zona? <a href="pubblica.html">Pubblica la tua ricerca di personale</a>: potrebbe essere la prima della tua citt&agrave;.</p>
+    </div>
+  </section>
+
+  <div id="blocco-vuoto" class="segnaposto" style="display:none">
+    <p><strong>Ancora nessuna offerta da mostrare.</strong></p>
+    <p>La bacheca &egrave; appena partita. Sei un'azienda e cerchi personale? <a href="pubblica.html">Pubblica gratis la tua offerta</a>: dopo la registrazione e la verifica email la controlli e la mettiamo online noi. Cerchi lavoro? Torna a trovarci presto, oppure crea il tuo account e prepara il CV nella tua area personale.</p>
+  </div>
+</main>
+
+<footer>
+  <p>Vetrina Lavoro — bacheca di offerte di lavoro gestita da Gianluca Bisesi, attivit&agrave; &laquo;Siti Web &amp; Social Media Manager&raquo;</p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+<script type="module" src="auth.js"></script>
+<script type="module" src="offerte.js"></script>
+
+<!-- RETE VETRINA -->
+<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<strong>La nostra rete</strong><br>
+<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
+<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
+<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
+<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
+<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99&euro;</a> &middot;
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
