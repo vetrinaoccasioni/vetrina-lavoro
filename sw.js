@@ -1,5 +1,5 @@
 // Service worker Vetrina Lavoro — cache leggera per avvio rapido dell'app installata.
-var CACHE = "vetrina-lavoro-v2";
+var CACHE = "vetrina-lavoro-v3";
 var PAGINE = [
   "./",
   "./index.html",
