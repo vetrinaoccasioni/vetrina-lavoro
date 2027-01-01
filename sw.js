@@ -1,5 +1,6 @@
 // Service worker Vetrina Lavoro — cache leggera per avvio rapido dell'app installata.
-var CACHE = "vetrina-lavoro-v3";
+// v4: chat interna tra iscritti (chat.js) al posto del modulo contatti v1.
+var CACHE = "vetrina-lavoro-v4";
 var PAGINE = [
   "./",
   "./index.html",
@@ -8,7 +9,8 @@ var PAGINE = [
   "./pubblica.html",
   "./account.html",
   "./privacy.html",
-  "./style.css"
+  "./style.css",
+  "./chat.js"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(
