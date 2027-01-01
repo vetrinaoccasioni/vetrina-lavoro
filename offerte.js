@@ -33,6 +33,13 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
   function ordina(lista) {
     return lista.sort((x, y) => (((y.creato || {}).seconds) || 0) - (((x.creato || {}).seconds) || 0));
   }
+  // Nome visualizzato dell'azienda (per la chat): si ricava dalla parte
+  // iniziale della sua email, senza mai mostrare l'indirizzo in pagina.
+  function nomeVenditore(a) {
+    const p = String((a && a.email) || "").split("@")[0].replace(/[._-]+/g, " ").trim();
+    if (!p) return "Utente";
+    return p.charAt(0).toUpperCase() + p.slice(1);
+  }
   function dataIt(ts) {
     if (!ts || !ts.seconds) return "";
     try {
@@ -44,16 +51,17 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
   }
 
   // Scheda di un'offerta negli elenchi (home e pagina categoria).
+  // L'intera scheda è un link alla pagina di dettaglio dell'offerta.
   function schedaOfferta(a) {
     const descr = String(a.descrizione || "");
-    return '<div class="riquadro scheda-offerta">' +
+    return '<a class="riquadro scheda-offerta scheda-link" href="offerta.html?id=' +
+      encodeURIComponent(a.id) + '">' +
       (a.azienda ? '<p class="azienda">' + esc(a.azienda) + "</p>" : "") +
       "<h3>" + esc(a.titolo) + "</h3>" +
       (a.zona ? '<p class="zona">' + esc(a.zona) + "</p>" : "") +
       (a.contratto ? '<p><span class="etichetta-contratto">' + esc(a.contratto) + "</span></p>" : "") +
       (descr ? '<p class="descrizione">' + esc(descr) + "</p>" : "") +
-      '<p style="margin-top:.7rem"><a class="pulsante" href="offerta.html?id=' +
-      encodeURIComponent(a.id) + '">Vedi e candidati</a></p></div>';
+      '<p style="margin-top:.7rem"><span class="pulsante">Vedi e candidati</span></p></a>';
   }
 
   async function caricaOfferteApprovate() {
@@ -276,7 +284,16 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
         if (data) html += '<p class="nota">Pubblicata il ' + data + "</p>";
         if (a.descrizione) html += '<h2>Descrizione</h2><p style="white-space:pre-line">' + esc(a.descrizione) + "</p>";
         if (a.requisiti) html += '<h2>Requisiti</h2><p style="white-space:pre-line">' + esc(a.requisiti) + "</p>";
+        html += '<div id="chat-vetrina"></div>';
         dettaglio.innerHTML = html;
+        // Chat interna (chat.js): passa i dati dell'offerta senza email.
+        window.__annuncioPronto = {
+          annuncioId: offerta.id,
+          titolo: offerta.titolo || "",
+          venditoreUid: offerta.uid || "",
+          venditoreNome: nomeVenditore(offerta)
+        };
+        document.dispatchEvent(new CustomEvent("annuncio-pronto", { detail: window.__annuncioPronto }));
       } catch (e) {
         dettaglio.innerHTML = '<div class="segnaposto"><p><strong>Offerta non disponibile.</strong></p>' +
           '<p>Questa offerta potrebbe essere stata chiusa o non è ancora stata approvata. ' +

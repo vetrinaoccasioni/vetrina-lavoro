@@ -85,6 +85,16 @@ a { color: var(--blu-chiaro); }
 
 .riquadro:hover { background: var(--grigio-chiaro); }
 
+a.scheda-offerta { text-decoration: none; color: inherit; cursor: pointer; }
+
+/* Modulo "Contatta l'azienda" nella pagina di dettaglio offerta */
+.contatta-box { margin: 1.4rem 0; }
+.contatta-form { background: #f7fafc; border: 1.5px solid #d7e3ee; border-radius: 14px; padding: 16px 18px; margin-top: 12px; }
+.contatta-form label { display: block; font-weight: 700; margin: 10px 0 4px; }
+.contatta-form input, .contatta-form textarea { width: 100%; box-sizing: border-box; padding: .6rem .7rem; border: 1px solid #c3d2e0; border-radius: 6px; font: inherit; }
+.contatta-form .nota-privacy { font-size: .9rem; color: #556; }
+.contatta-msg { margin-top: 10px; font-weight: 700; }
+
 .riquadro h3 { margin: 0 0 0.4rem; color: var(--blu); font-size: 1.1rem; }
 .riquadro p { margin: 0; color: var(--grigio); font-size: 0.95rem; }
 

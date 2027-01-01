@@ -112,7 +112,7 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       const lista = [];
       snap.forEach((d) => {
         const a = d.data();
-        if (a.sito === SITO) lista.push(a);
+        if (a.sito === SITO) lista.push(Object.assign({ id: d.id }, a));
       });
       ordina(lista);
       if (!lista.length) {
@@ -123,7 +123,10 @@ if (cfg.apiKey && cfg.apiKey !== "DA_INSERIRE") {
       lista.forEach((a) => {
         const stato = a.stato === "approvato" ? "Pubblicata"
           : a.stato === "attesa" ? "In attesa di approvazione" : a.stato;
-        html += "<li><strong>" + esc(a.titolo) + "</strong> (" + esc(a.categoria) +
+        const titolo = a.stato === "approvato" && a.id
+          ? '<a href="offerta.html?id=' + encodeURIComponent(a.id) + '"><strong>' + esc(a.titolo) + "</strong></a>"
+          : "<strong>" + esc(a.titolo) + "</strong>";
+        html += "<li>" + titolo + " (" + esc(a.categoria) +
           ") — " + esc(stato) + "</li>";
       });
       elMieOfferte.innerHTML = html + "</ul>";
