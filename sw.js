@@ -2,7 +2,7 @@
 // v5: correzione pannello chat nel dettaglio (chat.js: contenitore creato
 // da offerte.js, avvio robusto).
 // v4: chat interna tra iscritti (chat.js) al posto del modulo contatti v1.
-var CACHE = "vetrina-lavoro-v5";
+var CACHE = "vetrina-lavoro-v6";
 var PAGINE = [
   "./",
   "./index.html",
